@@ -1,0 +1,13 @@
+﻿import unittest
+from engine import simulate, config, compare, Cluster, workload
+
+
+class ConsensusRegression(unittest.TestCase):
+    def test_replay_quorum_weak_chaos(self):
+        cfg = {'mode': 'quorum', 'strategy': 'weak', 'scenario': 'chaos', 'nodes': 7, 'steps': 100, 'seed': 2026}
+        first = simulate(cfg)
+        second = simulate(cfg)
+        self.assertEqual(first, second)
+        self.assertEqual(workload(config(cfg)), workload(config(cfg)))
+        self.assertEqual([e['step'] for e in first['events']], list(range(1, 101)))
+
