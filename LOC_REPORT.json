@@ -1,0 +1,13 @@
+{
+  "counting_method": "Physical .py, .html, .css and .js lines, including comments and blank lines; excludes docs, data, caches and reports.",
+  "source_files": 36,
+  "breakdown": {
+    "application": 729,
+    "generator_tooling": 97,
+    "handwritten_tests": 128,
+    "generated_benchmark_tests": 135886
+  },
+  "total_physical_lines": 136840,
+  "generated_configuration_cases": 2916,
+  "tests_passed": 2927
+}
